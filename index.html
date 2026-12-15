@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indonésia: o que você quer fazer?</title>
+<meta name="claude:search" content="Formulário de votação de atividades para uma viagem em família à Indonésia. Cada pessoa digita o nome, marca as atividades que quer fazer em cartões ilustrados com descrição curta e nível de esforço de 1 a 5, e envia a lista pelo WhatsApp. Parece um cardápio de passeios com caixas de seleção, separado por região: Bali, Nusa Penida, Gili, Lombok, Komodo e Java.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#0d1f22);--card:light-dark(#fff,#15302f);--ink:light-dark(#16292b,#eef3f1);--mut:light-dark(#5b6b6c,#a9bcba);--teal:#0d4f54;--acc:#ff6b4a;--line:light-dark(#eadfcd,#24443f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--teal);color:#fff;padding:28px 18px 26px}
+.hero .in{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 18px;max-width:60ch;color:#d6ecea}
+.steps{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;padding:0;list-style:none;font-size:15px;color:#d6ecea}
+.steps b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;margin-right:6px}
+.name{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.name label{font-weight:700;font-size:15px}
+.name input{height:48px;border-radius:12px;border:2px solid transparent;padding:0 14px;font-size:17px;background:#fff;color:#16292b}
+.name input:focus{outline:none;border-color:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:13px;color:#d6ecea}
+</style>
+<header class="hero"><div class="in">
+  <h1>Indonésia: o que você quer fazer?</h1>
+  <p>Escolha as atividades que mais te animam. Depois juntamos as respostas de todo mundo e montamos um roteiro que agrade a família toda.</p>
+  <ol class="steps">
+    <li><b>1</b>Escreva seu nome</li>
+    <li><b>2</b>Toque nos cartões que você quer</li>
+    <li><b>3</b>Envie no WhatsApp</li>
+  </ol>
+  <div class="name"><label for="nome">Seu nome</label><input id="nome" autocomplete="given-name" placeholder="Ex.: Mãe"></div>
+  <div class="legend" id="legend"></div>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1100px;margin:0 auto;scrollbar-width:none}
+.chips button{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<nav class="bar"><div class="chips" id="chips"></div></nav>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:8px 16px 24px}
+.reg{margin:26px 0 12px}
+.reg h2{font-size:24px;line-height:1.1;margin:0}
+.reg p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:16px;overflow:hidden;border:2px solid var(--line);cursor:pointer;text-align:left;padding:0;color:inherit;transition:transform .12s,border-color .12s}
+.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.art{height:128px;display:block;width:100%}
+.num{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);color:#fff;font-weight:800;font-size:13px;border-radius:8px;padding:2px 8px}
+.tick{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:2px solid #fff;display:grid;place-items:center}
+.card[aria-checked=true] .tick{background:var(--acc)}
+.tick svg{width:18px;height:18px;opacity:0}
+.card[aria-checked=true] .tick svg{opacity:1}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:17px;line-height:1.25}
+.meta{font-size:13px;color:var(--mut)}
+.desc{margin:0;font-size:14.5px;line-height:1.45}
+.foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.lvl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.dots{display:flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--acc)}
+.tag{font-size:12px;font-weight:700;color:#8a4b00;background:#ffe2b8;border-radius:6px;padding:2px 7px;white-space:nowrap}
+@media(max-width:600px){.grid{gap:10px}.card{flex-direction:row}.art{width:108px;height:auto;flex:none;align-self:stretch}.body{padding:10px 12px 12px}.body h3{font-size:16px}.desc{font-size:14px}.num{top:8px;left:8px}.tick{top:auto;bottom:8px;left:62px;right:auto;width:30px;height:30px}}
+</style>
+<main id="list"></main>
+
+<style>
+.send{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--teal);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.send .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count{flex:1;font-weight:700;min-width:140px}
+.count small{display:block;font-weight:400;color:#cfe6e3;font-size:13px}
+.send a,.send button{height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border-radius:12px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.wa{background:#25d366;color:#08311a}
+.wa[aria-disabled=true]{opacity:.5;pointer-events:none}
+.cp{background:transparent;color:#fff;border:2px solid #fff!important}
+.send a:focus-visible,.send button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:13px}
+</style>
+<p class="note">As ilustrações são representativas. O nível de trampo vai de 1 (moleza) a 5 (bem puxado) e considera esforço físico, horário e deslocamento.</p>
+<div class="send"><div class="in">
+  <div class="count" id="count">Nenhuma escolhida<small>Toque nos cartões para marcar</small></div>
+  <button class="cp" id="copy" type="button">Copiar</button>
+  <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true">Enviar no WhatsApp</a>
+</div></div>
+
+<script>
+{
+const R={
+ ulu:{n:"Bali: Uluwatu e o sul",d:"Surfe, praias de falésia e pôr do sol",c:"#e8704f",l:"#ffd9a8"},
+ ubu:{n:"Bali: Ubud e o centro",d:"Trilhas, arrozais, cachoeiras e cultura",c:"#3f8f5a",l:"#cdeccf"},
+ les:{n:"Bali: leste e norte",d:"Templos, palácios de água e naufrágio",c:"#2b6f8f",l:"#cfe6f2"},
+ nus:{n:"Nusa Penida e Lembongan",d:"Ilhas vizinhas de Bali, de lancha",c:"#139a9a",l:"#c8f1ee"},
+ gil:{n:"Ilhas Gili e Lombok",d:"Ilhas sem carros, tartarugas e surfe para todos",c:"#2a86d1",l:"#d2e9fb"},
+ kom:{n:"Komodo e Flores",d:"Dragões, raias-manta e barco",c:"#c46d2e",l:"#ffe0c2"},
+ jav:{n:"Java (precisa de dias extras)",d:"Templos gigantes e vulcões, a 1h de voo de Bali",c:"#7a3b5e",l:"#f2d6e4"}
+};
+const A=[
+["ulu","Surfe nas ondas de recife","Uluwatu, Bingin, Padang Padang · manhã","Ondas de nível mundial, longas e com tubos. Só para quem já surfa bem.",4,"surf"],
+["ulu","Aula de surfe","Kuta Beach ou Dreamland · 2 horas","Aula com instrutor em ondas suaves de areia. Ótimo para começar.",2,"surf"],
+["ulu","Dança Kecak no penhasco","Templo de Uluwatu · fim de tarde","Espetáculo com dezenas de homens cantando em roda, com o pôr do sol sobre o mar. Cuidado com os macacos.",1,"fire"],
+["ulu","Praias de falésia","Melasti, Padang Padang, Bingin · meio dia","Água turquesa entre paredões de pedra. Boas para nadar e relaxar.",1,"cliff"],
+["ulu","Praia escondida de Nyang Nyang","Cerca de 500 degraus · meio dia","Uma praia enorme e quase deserta. A volta, subindo a escadaria, cansa.",3,"beach"],
+["ulu","Frutos do mar na areia","Jimbaran · noite","Jantar com mesas na praia, peixe na brasa e pôr do sol.",1,"bowl"],
+["ulu","Pôr do sol no Single Fin","Uluwatu · fim de tarde","Bar no alto do penhasco, bem em cima da onda, vendo os surfistas lá embaixo.",1,"sunset"],
+["ulu","Massagem balinesa e spa","Em qualquer lugar · 1 a 2 horas","Massagem tradicional, barata e excelente. Perfeita depois do surfe ou da trilha.",1,"lotus"],
+["ubu","Monte Batur ao nascer do sol","Saída às 2h · 2 horas de subida","Trilha no escuro até o topo de um vulcão ativo, com café da manhã vendo o sol nascer.",4,"volcano"],
+["ubu","Descida de bike pelos arrozais","Kintamani até Ubud · meio dia","Quase toda em descida, passando por vilarejos, templos e plantações.",2,"bike"],
+["ubu","Ritual de purificação em Tirta Empul","Perto de Ubud · 2 horas","Você entra nas piscinas sagradas e se banha nas bicas, como fazem os balineses.",1,"temple"],
+["ubu","Arrozais de Tegallalang","Perto de Ubud · 2 horas","Terraços de arroz em degraus, com caminhadas e balanços gigantes.",1,"rice"],
+["ubu","Cachoeira Tukad Cepung","Perto de Ubud · 2 horas","Uma cachoeira dentro de uma gruta, com raios de sol entrando pelas frestas.",2,"waterfall"],
+["ubu","Floresta dos Macacos","Centro de Ubud · 1 hora","Bosque com templos antigos e centenas de macacos soltos.",1,"jungle"],
+["ubu","Aula de culinária balinesa","Ubud · meio dia","Visita ao mercado e preparo de pratos típicos, que vocês comem no final.",1,"bowl"],
+["ubu","Rafting no rio Ayung","Perto de Ubud · meio dia","Corredeiras leves no meio da selva, passando por cachoeiras.",2,"raft"],
+["ubu","Aula de yoga","Ubud · 1 hora e meia","Yoga em salas abertas para a floresta. Ubud é a capital do yoga em Bali.",1,"lotus"],
+["les","Portões do Céu (Lempuyang)","Saída às 4h · fila para a foto","O famoso portal com o vulcão Agung ao fundo. A foto tem fila longa, o templo não.",3,"gate"],
+["les","Palácio das águas de Tirta Gangga","Leste de Bali · 1 hora","Jardins com espelhos d'água, fontes e pedras para atravessar entre os peixes.",1,"temple"],
+["les","Naufrágio USAT Liberty","Tulamben · meio dia","Um navio da Segunda Guerra afundado perto da praia. Dá para ver no snorkel ou mergulhando.",2,"fish"],
+["les","Cachoeiras do norte","Sekumpul e Munduk · dia inteiro","As cachoeiras mais bonitas de Bali, no meio da selva. Muitos degraus e estrada longa.",3,"waterfall"],
+["nus","Penhasco de Kelingking","Nusa Penida · dia inteiro","O mirante em forma de dinossauro, mais Broken Beach e Angel's Billabong. As estradas são ruins.",3,"cliff"],
+["nus","Snorkel com raias-manta","Nusa Penida · meio dia","Nadar ao lado de raias gigantes, de até 4 metros, que vêm se alimentar perto da superfície.",2,"manta"],
+["nus","Surfe em Lembongan","Playgrounds e Shipwrecks · manhã","Ondas de recife de barco: Playgrounds é mais tranquila, Shipwrecks para experientes.",3,"surf"],
+["nus","Nusa Ceningan e a ponte amarela","Lembongan · meio dia","Travessia pela ponte, a Blue Lagoon e salto do penhasco para quem tiver coragem.",1,"beach"],
+["gil","Snorkel com tartarugas","Ilhas Gili · meio dia","Passeio de barco pelas três ilhas, com tartarugas e estátuas submersas.",1,"turtle"],
+["gil","Mergulho: batismo ou fun dive","Ilhas Gili · meio dia","Batismo com instrutor para quem nunca mergulhou, ou mergulhos para quem tem certificação.",2,"fish"],
+["gil","Volta de bike pela ilha","Gili Air · 1 hora","Ilha sem carros nem motos: só bike, cavalo e pé na areia.",1,"bike"],
+["gil","Pôr do sol no balanço dentro do mar","Ilhas Gili · fim de tarde","Balanços na água com o vulcão Rinjani ao fundo.",1,"sunset"],
+["gil","Surfe em Gerupuk","Lombok · manhã","Uma baía com picos para todos os níveis, todo mundo surfa junto. Vai de barquinho.",2,"surf"],
+["gil","Praias vazias de Lombok","Selong Belanak e Tanjung Aan · meio dia","Praias enormes de areia clara e quase sem gente.",1,"beach"],
+["gil","Pôr do sol em Bukit Merese","Lombok · fim de tarde","Morro gramado sobre o mar, com caminhada curta até o topo.",2,"hills"],
+["gil","Cachoeiras de Senaru","Norte de Lombok · dia inteiro","Duas cachoeiras na selva aos pés do Rinjani. Estrada longa e trilha com travessia de rio.",3,"waterfall"],
+["gil","Trilha do Monte Rinjani","Lombok · 2 a 3 dias acampando","Subida até a borda de um vulcão com lago na cratera. Muito exigente, com guia obrigatório.",5,"volcano","dias extras"],
+["kom","Barco com noite a bordo","Labuan Bajo · 2 dias","Navegar entre as ilhas do parque e dormir no barco sob o céu estrelado.",2,"boat"],
+["kom","Dragões de Komodo","Ilha de Komodo ou Rinca · 2 horas","Caminhada com guarda-parque para ver os maiores lagartos do mundo.",2,"dragon"],
+["kom","Mirante de Padar ao nascer do sol","Ilha de Padar · 30 minutos de subida","A vista mais famosa da Indonésia: três baías com areias de cores diferentes.",3,"hills"],
+["kom","Praia Rosa","Parque de Komodo · 1 hora","Areia cor-de-rosa e snorkel com corais coloridos.",1,"beach"],
+["kom","Mergulho em Komodo","Manta Point e Batu Bolong · meio dia","Um dos melhores mergulhos do mundo, com raias-manta e tubarões. Tem correnteza.",3,"manta"],
+["kom","Cânion Cunca Wulang","Perto de Labuan Bajo · meio dia","Trilha na selva até um cânion com piscinas naturais para pular e nadar.",3,"waterfall"],
+["kom","Lagos coloridos de Kelimutu","Centro de Flores · 2 a 3 dias","Três lagos de cratera com cores diferentes, que mudam com o tempo. Fica longe.",3,"volcano","dias extras"],
+["jav","Borobudur ao nascer do sol","Yogyakarta · madrugada","O maior templo budista do mundo, com o sol nascendo entre os vulcões.",2,"stupa","dias extras"],
+["jav","Prambanan e balé Ramayana","Yogyakarta · tarde e noite","Templos hindus gigantes e um balé ao ar livre com eles iluminados ao fundo.",1,"temple","dias extras"],
+["jav","Palácio do sultão e batik","Yogyakarta · meio dia","O palácio onde ainda vive o sultão e uma oficina para pintar seu próprio batik.",1,"temple","dias extras"],
+["jav","Jipe no vulcão Merapi","Yogyakarta · meio dia","Passeio de jipe 4x4 pelas encostas e pelas marcas da última erupção.",2,"volcano","dias extras"],
+["jav","Rapel na caverna Jomblang","Yogyakarta · meio dia","Descida de rapel de 60 metros até uma caverna onde entra um raio de luz.",4,"cave","dias extras"],
+["jav","Bromo ao nascer do sol","Leste de Java · madrugada","Um vulcão fumegante no meio de um mar de areia. Saída de madrugada e frio.",3,"volcano","dias extras"],
+["jav","Fogo azul do Ijen","Leste de Java · madrugada","Trilha noturna até a cratera, com chamas azuis e um lago ácido turquesa. Exige máscara de gás.",5,"blue","dias extras"]
+];
+const S="#2a9bb5",D="#1d6f8c";
+const LV=["","Moleza","Tranquilo","Moderado","Puxado","Bem puxado"];
+
+const M={
+surf:(c,l)=>`<rect width="160" height="96" fill="${l}"/><circle cx="128" cy="22" r="11" fill="#fff6d6"/><path d="M0 60 C30 30 70 26 92 44 C78 40 70 50 80 58 C100 52 130 54 160 50 V96 H0Z" fill="${S}"/><path d="M0 74 C40 66 80 80 160 70 V96 H0Z" fill="#fff" opacity=".35"/><path d="M48 48 l26 -8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="62" cy="36" r="4" fill="#16292b"/><path d="M62 40 l-2 7 M62 41 l6 3 M62 41 l-6 1" stroke="#16292b" stroke-width="2.5" stroke-linecap="round"/>`,
+beach:(c,l)=>`<rect width="160" height="96" fill="${l}"/><circle cx="34" cy="24" r="12" fill="#fff6d6"/><rect y="52" width="160" height="20" fill="${S}"/><path d="M0 72 C50 64 110 66 160 70 V96 H0Z" fill="#f6e3bf"/><path d="M118 86 C116 66 118 50 126 36" stroke="#6b4a2b" stroke-width="4" fill="none"/><path d="M126 36 C112 30 102 34 96 42 M126 36 C120 24 110 20 102 22 M126 36 C134 24 146 22 152 26 M126 36 C138 34 148 40 150 48" stroke="#2f7a3e" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+sunset:(c,l)=>`<rect width="160" height="96" fill="#ffcf99"/><rect width="160" height="40" fill="#ff9e6e"/><circle cx="80" cy="58" r="20" fill="#fff1c9"/><rect y="58" width="160" height="38" fill="${S}"/><path d="M0 66 H160 M20 74 H140 M40 82 H120" stroke="#fff" stroke-width="2" opacity=".4"/><path d="M118 20 V62 M138 20 V62" stroke="#3a2a1d" stroke-width="2.5"/><path d="M112 20 H144" stroke="#3a2a1d" stroke-width="3"/><path d="M120 62 H136" stroke="#3a2a1d" stroke-width="4" stroke-linecap="round"/>`,
+cliff:(c,l)=>`<rect width="160" height="96" fill="${l}"/><rect y="56" width="160" height="40" fill="${S}"/><path d="M0 18 L40 22 L58 40 L54 60 L70 96 H0Z" fill="#5d7a3a"/><path d="M0 18 L40 22 L46 30 L0 28Z" fill="#8bb25a"/><path d="M160 30 L130 34 L112 52 L118 70 L104 96 H160Z" fill="#6f8c44"/><path d="M160 30 L130 34 L126 40 L160 40Z" fill="#9cc466"/><path d="M70 92 C80 84 96 84 104 92" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`,
+fire:(c,l)=>`<rect width="160" height="96" fill="#ff9e6e"/><circle cx="80" cy="40" r="22" fill="#fff1c9"/><rect y="60" width="160" height="36" fill="#7a3b26"/><path d="M80 82 C66 72 74 62 80 52 C86 62 94 72 80 82Z" fill="#ffd34d"/><path d="M80 82 C74 76 78 70 80 64 C82 70 86 76 80 82Z" fill="#fff6d6"/>${[0,1,2,3,4,5,6,7,8].map(i=>{const a=Math.PI*(i/8),x=80+Math.cos(a)*56,y=86-Math.sin(a)*14;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#2b1a12"/><path d="M${x.toFixed(1)} ${(y+4).toFixed(1)} v8" stroke="#2b1a12" stroke-width="5"/>`}).join('')}`,
+bowl:(c,l)=>`<rect width="160" height="96" fill="${l}"/><ellipse cx="80" cy="66" rx="52" ry="12" fill="${c}" opacity=".35"/><path d="M38 50 H122 C120 72 104 82 80 82 C56 82 40 72 38 50Z" fill="${c}"/><ellipse cx="80" cy="50" rx="42" ry="9" fill="#fff6d6"/><circle cx="66" cy="48" r="7" fill="#f0a040"/><circle cx="86" cy="46" r="6" fill="#5d9c4a"/><circle cx="98" cy="50" r="5" fill="#e0573a"/><path d="M112 22 L96 46 M120 24 L102 47" stroke="#6b4a2b" stroke-width="3" stroke-linecap="round"/>`,
+lotus:(c,l)=>`<rect width="160" height="96" fill="${l}"/><ellipse cx="80" cy="76" rx="46" ry="8" fill="${c}" opacity=".3"/><path d="M80 74 C66 62 66 42 80 28 C94 42 94 62 80 74Z" fill="${c}"/><path d="M80 74 C62 70 50 56 48 40 C64 42 76 56 80 74Z M80 74 C98 70 110 56 112 40 C96 42 84 56 80 74Z" fill="${c}" opacity=".75"/><path d="M80 74 C60 76 42 70 34 58 C52 56 70 62 80 74Z M80 74 C100 76 118 70 126 58 C108 56 90 62 80 74Z" fill="${c}" opacity=".5"/>`,
+volcano:(c,l)=>`<rect width="160" height="96" fill="#ffd2a1"/><rect width="160" height="34" fill="#ffb38a"/><circle cx="126" cy="30" r="12" fill="#fff1c9"/><path d="M58 22 C52 14 60 6 68 10 C72 2 86 4 86 14 C94 12 98 22 90 24" fill="#fff" opacity=".8"/><path d="M0 96 L62 30 H90 L160 96Z" fill="${c}"/><path d="M62 30 H90 L84 38 L76 34 L68 38Z" fill="#3a2a1d" opacity=".5"/><path d="M0 96 L30 74 L60 96Z M100 96 L140 70 L160 84 V96Z" fill="#2c3d2a" opacity=".6"/>`,
+blue:(c,l)=>`<rect width="160" height="96" fill="#14213d"/><circle cx="30" cy="16" r="1.5" fill="#fff"/><circle cx="120" cy="12" r="1.5" fill="#fff"/><circle cx="140" cy="28" r="1" fill="#fff"/><circle cx="64" cy="10" r="1" fill="#fff"/><path d="M0 96 L30 40 L60 54 L100 50 L130 36 L160 96Z" fill="#3a3248"/><ellipse cx="80" cy="84" rx="40" ry="8" fill="#3fd0c9" opacity=".8"/><path d="M66 70 C58 60 66 52 70 44 C74 54 82 60 76 70Z M84 72 C78 62 86 54 92 46 C96 58 98 64 90 72Z" fill="#4da8ff"/><path d="M70 68 C66 62 70 58 72 54 C74 60 76 64 70 68Z M88 70 C86 64 88 60 92 56 C94 62 94 66 88 70Z" fill="#bfe3ff"/>`,
+bike:(c,l)=>`<rect width="160" height="96" fill="${l}"/><path d="M0 78 C40 70 120 74 160 66 V96 H0Z" fill="#7cbf6a"/><g stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="52" cy="66" r="16"/><circle cx="110" cy="66" r="16"/><path d="M52 66 L72 40 H100 L110 66 M72 40 L84 66 L100 40 M66 32 H78 M100 40 L96 30 H106"/></g><circle cx="84" cy="66" r="3" fill="${c}"/>`,
+temple:(c,l)=>`<rect width="160" height="96" fill="${l}"/><rect y="72" width="160" height="24" fill="${c}" opacity=".35"/><g fill="#3a2a1d"><path d="M80 8 L92 22 H68Z"/><path d="M80 18 L98 32 H62Z"/><path d="M80 28 L104 44 H56Z"/><path d="M80 40 L110 56 H50Z"/><rect x="66" y="56" width="28" height="16"/><rect x="58" y="70" width="44" height="6"/></g><path d="M14 72 C18 56 30 52 34 72Z M126 72 C130 52 142 54 146 72Z" fill="#3f8f5a"/>`,
+gate:(c,l)=>`<rect width="160" height="96" fill="#ffe0c2"/><path d="M40 72 L80 18 L120 72Z" fill="#8fa7b8"/><path d="M70 32 L80 18 L90 32 L84 30 L80 34 L76 30Z" fill="#fff"/><g fill="#3a2a1d"><path d="M14 96 V60 L20 52 V40 L26 30 V18 L32 10 L38 18 V30 L44 40 V52 L50 60 V96Z"/><path d="M110 96 V60 L116 52 V40 L122 30 V18 L128 10 L134 18 V30 L140 40 V52 L146 60 V96Z"/></g><rect x="50" y="84" width="60" height="12" fill="#3a2a1d" opacity=".7"/>`,
+stupa:(c,l)=>`<rect width="160" height="96" fill="#ffcf99"/><circle cx="118" cy="30" r="12" fill="#fff1c9"/><path d="M0 70 L30 44 L56 62 L90 40 L130 58 L160 46 V96 H0Z" fill="#9fb07c" opacity=".6"/><g fill="#5a4a3c"><path d="M80 14 V22"/><rect x="78" y="12" width="4" height="12"/><path d="M60 52 C60 32 100 32 100 52Z"/><rect x="50" y="52" width="60" height="8"/><rect x="40" y="60" width="80" height="10"/><rect x="28" y="70" width="104" height="12"/></g><rect x="0" y="82" width="160" height="14" fill="#5d7a3a"/>`,
+rice:(c,l)=>`<rect width="160" height="96" fill="#e9f6d9"/><circle cx="130" cy="20" r="10" fill="#fff6d6"/>${[0,1,2,3,4].map(i=>`<path d="M0 ${30+i*14} C40 ${22+i*14} 120 ${38+i*14} 160 ${26+i*14} V96 H0Z" fill="${['#9ccf6a','#7dbb52','#5fa53f','#4a8f33','#3a7a2a'][i]}"/>`).join('')}<path d="M24 40 C26 28 34 24 40 22 M30 30 l-8 -4" stroke="#2f5f22" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+waterfall:(c,l)=>`<rect width="160" height="96" fill="#dff1e2"/><path d="M0 0 H62 V70 H0Z M98 0 H160 V70 H98Z" fill="#3f6b3c"/><path d="M0 0 H50 C40 20 54 40 40 70 H0Z M110 0 H160 V70 H118 C106 40 122 20 110 0Z" fill="#2f5530"/><rect x="62" y="0" width="36" height="74" fill="#bfe8f2"/><path d="M68 0 V72 M76 0 V74 M84 0 V72 M92 0 V74" stroke="#fff" stroke-width="2.5"/><ellipse cx="80" cy="80" rx="60" ry="12" fill="${S}" opacity=".8"/><ellipse cx="80" cy="76" rx="26" ry="5" fill="#fff" opacity=".7"/>`,
+jungle:(c,l)=>`<rect width="160" height="96" fill="#dff1e2"/><circle cx="30" cy="40" r="26" fill="#3f8f5a"/><circle cx="130" cy="36" r="30" fill="#2f7a4a"/><circle cx="80" cy="30" r="22" fill="#5fa86a"/><rect y="74" width="160" height="22" fill="#6b8a4a"/><circle cx="80" cy="66" r="12" fill="#8a6a4a"/><circle cx="80" cy="62" r="7" fill="#e8c9a0"/><circle cx="77" cy="61" r="1.5" fill="#2b1a12"/><circle cx="83" cy="61" r="1.5" fill="#2b1a12"/><circle cx="68" cy="58" r="4" fill="#8a6a4a"/><circle cx="92" cy="58" r="4" fill="#8a6a4a"/><path d="M92 74 C104 76 106 64 100 60" stroke="#8a6a4a" stroke-width="3" fill="none"/>`,
+raft:(c,l)=>`<rect width="160" height="96" fill="#dff1e2"/><path d="M0 0 H44 C34 40 50 60 40 96 H0Z M160 0 H116 C126 40 110 60 120 96 H160Z" fill="#3f8f5a"/><path d="M44 0 H116 C110 40 126 60 120 96 H40 C50 60 34 40 44 0Z" fill="#6fb6c9"/><path d="M60 30 c6 -3 10 3 16 0 M84 50 c6 -3 10 3 16 0 M56 74 c6 -3 10 3 16 0" stroke="#fff" stroke-width="2.5" fill="none"/><rect x="62" y="56" width="40" height="14" rx="7" fill="#ffb02e"/><circle cx="72" cy="52" r="4" fill="#d9363e"/><circle cx="90" cy="52" r="4" fill="#d9363e"/>`,
+fish:(c,l)=>`<rect width="160" height="96" fill="${D}"/><path d="M0 0 H160 V18 C120 26 40 12 0 20Z" fill="#fff" opacity=".2"/><path d="M0 96 C10 78 20 80 26 96Z M30 96 C34 72 44 74 48 96Z M120 96 C126 76 140 76 144 96Z" fill="#ff8a6b"/><path d="M60 50 C76 36 104 38 114 50 C104 62 76 64 60 50Z M60 50 L46 40 V60Z" fill="#ffd34d"/><circle cx="104" cy="48" r="2.5" fill="#16292b"/><path d="M30 34 C36 30 44 30 48 34 C44 38 36 38 30 34Z M30 34 l-6 -4 v8Z" fill="#fff"/><circle cx="130" cy="70" r="3" fill="#fff" opacity=".6"/><circle cx="136" cy="62" r="2" fill="#fff" opacity=".6"/>`,
+turtle:(c,l)=>`<rect width="160" height="96" fill="${D}"/><path d="M0 0 H160 V16 C120 24 40 10 0 18Z" fill="#fff" opacity=".2"/><ellipse cx="80" cy="54" rx="30" ry="22" fill="#4a7a3a"/><path d="M62 46 L80 36 L98 46 L98 62 L80 72 L62 62Z" fill="#6b9a4e" stroke="#36592b" stroke-width="2"/><ellipse cx="116" cy="50" rx="10" ry="8" fill="#8ab06a"/><circle cx="120" cy="48" r="1.8" fill="#16292b"/><path d="M60 36 C46 22 36 26 40 34 C46 40 56 40 62 40Z M60 72 C46 86 36 82 40 74 C46 68 56 68 62 68Z M98 36 C104 28 110 30 108 36Z M98 72 C104 80 110 78 108 72Z" fill="#8ab06a"/>`,
+manta:(c,l)=>`<rect width="160" height="96" fill="${D}"/><path d="M0 0 H160 V16 C120 24 40 10 0 18Z" fill="#fff" opacity=".2"/><path d="M80 34 C96 34 120 40 148 30 C136 48 112 60 92 62 L86 80 L84 90 L80 62 L76 90 L74 80 L68 62 C48 60 24 48 12 30 C40 40 64 34 80 34Z" fill="#20323a"/><path d="M70 36 l-4 -8 M90 36 l4 -8" stroke="#20323a" stroke-width="4" stroke-linecap="round"/><path d="M80 40 C90 40 104 44 116 42 C104 50 92 54 80 54 C68 54 56 50 44 42 C56 44 70 40 80 40Z" fill="#fff" opacity=".18"/>`,
+boat:(c,l)=>`<rect width="160" height="96" fill="#ffe0c2"/><circle cx="34" cy="26" r="11" fill="#fff1c9"/><rect y="66" width="160" height="30" fill="${S}"/><path d="M30 64 H134 L122 78 H44Z" fill="#6b3f22"/><path d="M60 64 V14 M100 64 V10" stroke="#3a2a1d" stroke-width="3"/><path d="M62 16 L90 60 H62Z M102 12 L130 60 H102Z" fill="#fff6e6"/><path d="M58 22 L40 60 H58Z" fill="#fff6e6"/><path d="M0 84 H160" stroke="#fff" stroke-width="2" opacity=".35"/>`,
+dragon:(c,l)=>`<rect width="160" height="96" fill="#ffe0c2"/><path d="M0 50 C40 44 120 52 160 46 V96 H0Z" fill="#d9b27a"/><path d="M118 66 C126 60 140 60 148 64 C142 70 130 72 120 70Z" fill="#5f5a4a"/><path d="M24 74 C40 66 58 70 70 66 C86 60 104 62 120 66 L120 70 C104 74 92 76 76 76 C58 76 40 80 20 78Z" fill="#6b6553"/><path d="M50 74 l-6 12 M60 75 l4 11 M96 72 l-4 12 M108 70 l6 12" stroke="#6b6553" stroke-width="5" stroke-linecap="round"/><path d="M148 64 l8 -1 M148 64 l7 3" stroke="#d9363e" stroke-width="1.5"/><circle cx="138" cy="63" r="1.5" fill="#16292b"/>`,
+hills:(c,l)=>`<rect width="160" height="96" fill="#ffcf99"/><circle cx="80" cy="30" r="13" fill="#fff1c9"/><path d="M0 60 H160 V96 H0Z" fill="${S}"/><path d="M0 52 C20 30 40 34 56 54 C70 38 82 40 96 56 C110 36 136 34 160 50 V74 C120 70 40 72 0 76Z" fill="#7a8f4a"/><path d="M8 70 C24 64 40 66 52 72 M100 70 C116 66 130 66 146 70" stroke="#f6e3bf" stroke-width="5" stroke-linecap="round"/><path d="M60 66 C70 64 84 66 94 70" stroke="#f4a7b0" stroke-width="5" stroke-linecap="round"/>`,
+cave:(c,l)=>`<rect width="160" height="96" fill="#1e1a17"/><path d="M60 0 H100 L120 96 H40Z" fill="#fff1c9" opacity=".35"/><path d="M70 0 H90 L104 96 H56Z" fill="#fff6d6" opacity=".45"/><path d="M0 0 H62 C52 20 46 40 30 60 C20 74 10 80 0 82Z M160 0 H98 C108 20 116 40 130 58 C140 72 150 80 160 82Z" fill="#3a302a"/><rect y="84" width="160" height="12" fill="#4a5a2a"/><path d="M80 0 V52" stroke="#d9363e" stroke-width="1.5"/><circle cx="80" cy="56" r="4" fill="#d9363e"/>`
+};
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const dots=n=>`<span class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+
+const sel=new Set();let flt="all";
+try{const s=JSON.parse(localStorage.getItem("indo-sel")||"[]");s.forEach(n=>sel.add(n));const nm=localStorage.getItem("indo-nome");if(nm)document.getElementById("nome").value=nm}catch(e){}
+
+document.getElementById("legend").innerHTML=[1,2,3,4,5].map(i=>`<span>${dots(i)} ${i} ${LV[i]}</span>`).join('').replace(/class="dots"/g,'class="dots" style="display:inline-flex;vertical-align:middle"');
+const chips=document.getElementById("chips");
+chips.innerHTML=`<button type="button" data-f="all" aria-pressed="true">Todas</button>`+Object.entries(R).map(([k,r])=>`<button type="button" data-f="${k}" aria-pressed="false">${esc(r.n.replace(" (precisa de dias extras)",""))}</button>`).join('')+`<button type="button" data-f="mine" aria-pressed="false">Minhas escolhas</button>`;
+
+function render(){
+  const out=[];
+  Object.entries(R).forEach(([k,r])=>{
+    if(flt!=="all"&&flt!=="mine"&&flt!==k)return;
+    const items=A.map((a,i)=>({a,n:i+1})).filter(o=>o.a[0]===k&&(flt!=="mine"||sel.has(o.n)));
+    if(!items.length)return;
+    out.push(`<section class="reg"><h2>${esc(r.n)}</h2><p>${esc(r.d)}</p></section><div class="grid">`+items.map(({a,n})=>`<button type="button" class="card" role="checkbox" aria-checked="${sel.has(n)}" data-n="${n}"><svg class="art" viewBox="0 0 160 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${M[a[5]](r.c,r.l)}</svg><span class="num">${n}</span><span class="tick">${tick}</span><span class="body"><h3>${esc(a[1])}</h3><span class="meta">${esc(a[2])}</span><p class="desc">${esc(a[3])}</p><span class="foot"><span class="lvl">${dots(a[4])} Trampo ${a[4]}/5</span>${a[6]?`<span class="tag">${esc(a[6])}</span>`:''}</span></span></button>`).join('')+`</div>`);
+  });
+  document.getElementById("list").innerHTML=out.join('')||`<p style="margin:30px 0;color:var(--mut)">Você ainda não marcou nenhuma atividade.</p>`;
+}
+function msg(){
+  const nm=document.getElementById("nome").value.trim()||"Sem nome";
+  const ns=[...sel].sort((a,b)=>a-b);
+  return `Indonésia · escolhas de ${nm} (${ns.length}):\n`+ns.map(n=>`${n}. ${A[n-1][1]}`).join("\n");
+}
+function update(){
+  const c=sel.size,nm=document.getElementById("nome").value.trim();
+  const el=document.getElementById("count");
+  el.innerHTML=c?`${c} escolhida${c>1?'s':''}<small>${nm?'Pronto para enviar':'Escreva seu nome lá em cima'}</small>`:`Nenhuma escolhida<small>Toque nos cartões para marcar</small>`;
+  const wa=document.getElementById("wa");
+  const ok=c>0&&nm;
+  wa.setAttribute("aria-disabled",ok?"false":"true");
+  wa.href=ok?"https://wa.me/?text="+encodeURIComponent(msg()):"#";
+  try{localStorage.setItem("indo-sel",JSON.stringify([...sel]));localStorage.setItem("indo-nome",nm)}catch(e){}
+}
+document.getElementById("list").addEventListener("click",e=>{
+  const b=e.target.closest(".card");if(!b)return;
+  const n=+b.dataset.n;
+  if(sel.has(n))sel.delete(n);else sel.add(n);
+  b.setAttribute("aria-checked",sel.has(n));
+  if(flt==="mine"&&!sel.has(n))render();
+  update();
+});
+chips.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  flt=b.dataset.f;
+  chips.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  render();
+  document.getElementById("list").scrollIntoView({block:"start"});
+});
+document.getElementById("nome").addEventListener("input",update);
+document.getElementById("wa").addEventListener("click",e=>{if(document.getElementById("wa").getAttribute("aria-disabled")==="true"){e.preventDefault();document.getElementById("nome").focus()}});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const b=document.getElementById("copy");
+  if(!sel.size){b.textContent="Marque algo";setTimeout(()=>b.textContent="Copiar",1500);return}
+  try{await navigator.clipboard.writeText(msg());b.textContent="Copiado!"}catch(err){b.textContent="Não deu"}
+  setTimeout(()=>b.textContent="Copiar",1500);
+});
+render();update();
+}
+</script>
+</body>
+</html>
